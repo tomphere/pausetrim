@@ -22,9 +22,13 @@
     statusEl.classList.remove("hidden");
     statusEl.textContent = "Submitting your early-access request...";
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json",
@@ -38,6 +42,7 @@
           _template: "table",
         }),
       });
+      clearTimeout(timer);
 
       const data = await res.json().catch(() => ({}));
       const msgText = String(data.message || "").toLowerCase();
@@ -56,6 +61,7 @@
         successEl.classList.remove("hidden");
       }
     } catch (_err) {
+      clearTimeout(timer);
       statusEl.classList.add("hidden");
       const bodyTxt = encodeURIComponent(`Please add ${email} (Primary editor: ${editorSelect.value}) to the PauseTrim Early Access Waitlist.`);
       mailtoEl.href = `mailto:hello.blueoceanstar@gmail.com?subject=${encodeURIComponent("PauseTrim Early Access")}&body=${bodyTxt}`;
