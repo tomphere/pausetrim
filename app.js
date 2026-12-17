@@ -27,22 +27,19 @@
     const timer = setTimeout(() => controller.abort(), 8000);
 
     try {
+      const fd = new FormData();
+      fd.append("access_key", ACCESS_KEY);
+      fd.append("subject", "New PauseTrim Early Access Waitlist Signup");
+      fd.append("from_name", "PauseTrim Waitlist");
+      fd.append("email", email);
+      fd.append("editor", editorSelect.value);
+      fd.append("product", "PauseTrim Desktop ($49 Founding Waitlist)");
+      fd.append("botcheck", "");
+
       const res = await fetch(ENDPOINT, {
         method: "POST",
         signal: controller.signal,
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-        },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: "New PauseTrim Early Access Waitlist Signup",
-          from_name: "PauseTrim Waitlist",
-          email,
-          editor: editorSelect.value,
-          product: "PauseTrim Desktop ($49 Founding Waitlist)",
-          botcheck: "",
-        }),
+        body: fd,
       });
       clearTimeout(timer);
 
