@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PauseTrim — Cut Dead Air &amp; Burn Kinetic Captions 100% Locally</title>
+  <meta name="description" content="100% local desktop talking-head workflow: trim dead air, burn word-level captions without blocking your mouth, and export editable Premiere Pro &amp; DaVinci Resolve XML." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="#">
+        <span class="logo-badge">PT</span>
+        <span>PauseTrim</span>
+      </a>
+      <a href="#waitlist" class="nav-cta">Join Free Early Access + 3 Presets</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pill-tag">100% Offline Desktop Engine · Mac + Windows · Zero Cloud Uploads</div>
+        <h1>Cut dead air &amp; burn kinetic captions — 100% locally.</h1>
+        <p class="hero-sub">
+          Built for talking-head creators and editors who want fast rough cuts without sending unreleased client footage to the cloud. Trim pauses, burn clean word-level captions that clear your face, and export editable Premiere Pro &amp; DaVinci Resolve timelines.
+        </p>
+        <div class="hero-ctas">
+          <a href="#waitlist" class="btn-main">Get Early Access + 3 Free Presets</a>
+          <a href="#proof" class="btn-ghost">See What It Outputs</a>
+        </div>
+        <div class="trust-row">
+          <span>Zero footage uploaded</span>
+          <span>Frame-accurate CFR A/V sync</span>
+          <span>Editable .fcpxml &amp; .xml markers</span>
+        </div>
+      </div>
+
+      <div class="hero-video-card">
+        <video controls playsinline preload="metadata" poster="assets/poster.jpg" src="assets/pausetrim_first_shot_en.mp4"></video>
+        <div class="video-cap">
+          Verified local run: 25.6s raw interview clip trimmed to 16.7s (-35%) using local Silero VAD + Whisper word alignment.
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="grid-3">
+      <article class="feature-card">
+        <div class="feature-tag">Privacy First</div>
+        <h3>100% Local Processing</h3>
+        <p>Silero VAD silence detection and local INT8 Whisper alignment run directly on your machine — zero cloud queues, zero per-minute credits, and zero NDA exposure.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-tag">Clean Layout</div>
+        <h3>Crisp Word-Level Captions</h3>
+        <p>Renders Chromium typography with proper English word spacing, semantic multi-word line grouping (no single-word orphans), and Shorts UI safe-zone framing.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-tag">Non-Destructive</div>
+        <h3>Editable NLE Timelines</h3>
+        <p>Export a ready-to-post vertical MP4 or open lossless DaVinci Resolve / FCP (<code>.fcpxml</code>) and Premiere Pro (<code>.xml</code>) sequences with cut markers intact.</p>
+      </article>
+    </section>
+
+    <section class="section-box">
+      <div class="pricing-banner">
+        <div class="price-copy">
+          <h2>Founding License Preview</h2>
+          <p>
+            <strong>$0 charged today.</strong> PauseTrim v1 desktop installers for Mac and Windows are in final testing. Join the free early-access waitlist to lock founding pricing before launch and download 3 starter JSON caption presets right away.
+          </p>
+        </div>
+        <div class="price-figure">
+          $49 <span>one-time · Mac + Win<br />No subscription</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="waitlist-box">
+      <h2>Join Early Access &amp; Download 3 Free Caption Presets</h2>
+      <p>
+        Leave your email to get notified when the desktop build drops — and immediately unlock all 3 starter <code>.pausetrim-preset.json</code> files.
+      </p>
+
+      <form id="waitlistForm" class="wl-form">
+        <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+        <label>
+          Work or Creator Email
+          <input id="wlEmail" type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          Primary Editor Today
+          <select id="wlEditor" name="editor">
+            <option value="Premiere Pro">Premiere Pro</option>
+            <option value="DaVinci Resolve">DaVinci Resolve</option>
+            <option value="CapCut">CapCut</option>
+            <option value="Final Cut Pro">Final Cut Pro</option>
+            <option value="Recut / Descript / Other">Recut / Descript / Other</option>
+          </select>
+        </label>
+        <button id="wlSubmit" type="submit" class="btn-main">Join Free Waitlist &amp; Unlock 3 Presets</button>
+      </form>
+
+      <div id="wlStatus" class="wl-status hidden"></div>
+
+      <div id="wlSuccess" class="wl-success hidden">
+        <h3>You are on the PauseTrim early-access list</h3>
+        <p id="wlSuccessMsg">Download all 3 starter presets below:</p>
+        <div class="preset-links">
+          <a class="preset-dl" href="presets/hormozi-cinema.pausetrim-preset.json" download="hormozi-cinema.pausetrim-preset.json">Hormozi Cinema Preset (.json)</a>
+          <a class="preset-dl" href="presets/editorial-glass.pausetrim-preset.json" download="editorial-glass.pausetrim-preset.json">Editorial Glass Preset (.json)</a>
+          <a class="preset-dl" href="presets/apple-minimal.pausetrim-preset.json" download="apple-minimal.pausetrim-preset.json">Apple Minimal Preset (.json)</a>
+        </div>
+        <a id="mailtoFallback" class="fallback-mailto hidden" href="mailto:hello.blueoceanstar@gmail.com?subject=PauseTrim%20Early%20Access">Send via Email App Instead</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      Sample footage attribution: <em>"Jesse speaking English"</em> by Bogreudell / Wikitongues &amp; AfroCrowd, edited &amp; captioned, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+    </div>
+    <div style="margin-top: 6px;">
+      Questions or beta requests: <a href="mailto:hello.blueoceanstar@gmail.com">hello.blueoceanstar@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
