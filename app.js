@@ -8,7 +8,7 @@
   const successMsg = document.getElementById("wlSuccessMsg");
   const mailtoEl = document.getElementById("mailtoFallback");
 
-  const ENDPOINT = "https://formsubmit.co/ajax/hello.blueoceanstar@gmail.com";
+  const ENDPOINT = "https://formsubmit.co/ajax/91aa7b55590566ca055ea6de8da76cdc";
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
