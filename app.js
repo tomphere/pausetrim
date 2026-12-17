@@ -8,15 +8,16 @@
   const successMsg = document.getElementById("wlSuccessMsg");
   const mailtoEl = document.getElementById("mailtoFallback");
 
-  const ENDPOINT = "https://formsubmit.co/ajax/91aa7b55590566ca055ea6de8da76cdc";
+  const ENDPOINT = "https://api.web3forms.com/submit";
+  const ACCESS_KEY = "a1cde480-57ec-496f-a92b-a939f1697716";
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = emailInput.value.trim();
     if (!email) return;
 
-    const honey = form.querySelector('input[name="_honey"]');
-    if (honey && honey.value) return;
+    const botcheckEl = form.querySelector('input[name="botcheck"]');
+    if (botcheckEl && botcheckEl.checked) return;
 
     submitBtn.disabled = true;
     statusEl.classList.remove("hidden");
@@ -34,20 +35,20 @@
           "Accept": "application/json",
         },
         body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: "New PauseTrim Early Access Waitlist Signup",
+          from_name: "PauseTrim Waitlist",
           email,
           editor: editorSelect.value,
           product: "PauseTrim Desktop ($49 Founding Waitlist)",
-          _subject: "New PauseTrim Early Access Waitlist Signup",
-          _captcha: "false",
-          _template: "table",
+          botcheck: "",
         }),
       });
       clearTimeout(timer);
 
       const data = await res.json().catch(() => ({}));
-      const msgText = String(data.message || "").toLowerCase();
 
-      if (res.ok && data.success !== false && !msgText.includes("needs activation")) {
+      if (res.ok && data.success === true) {
         statusEl.classList.add("hidden");
         successMsg.textContent = "Waitlist spot confirmed ($0 charged today). Download all 3 starter presets below:";
         mailtoEl.classList.add("hidden");
